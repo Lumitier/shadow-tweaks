@@ -10,10 +10,10 @@ import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.FloatSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 
 /**
  * Baut den YACL-Options-Screen fuer Shadow Tweaks.
@@ -36,13 +36,13 @@ public final class ShadowTweaksScreen {
 	// Bausteine  >>> Kandidaten fuer LumiLib <<<
 	// ------------------------------------------------------------------
 
-	private static Text key(String id) {
-		return Text.translatable("shadowtweaks.option." + id);
+	private static Component key(String id) {
+		return Component.translatable("shadowtweaks.option." + id);
 	}
 
 	private static OptionDescription desc(String id) {
 		return OptionDescription.createBuilder()
-			.text(Text.translatable("shadowtweaks.option." + id + ".desc"))
+			.text(Component.translatable("shadowtweaks.option." + id + ".desc"))
 			.build();
 	}
 
@@ -91,9 +91,9 @@ public final class ShadowTweaksScreen {
 
 	private static boolean vanillaShadowsOff() {
 		try {
-			MinecraftClient mc = MinecraftClient.getInstance();
+			Minecraft mc = Minecraft.getInstance();
 			return mc != null && mc.options != null
-				&& !mc.options.getEntityShadows().getValue();
+				&& !mc.options.entityShadows().get();
 		} catch (Exception e) {
 			// Lieber keinen Hinweis als einen Absturz im Optionsmenue.
 			return false;
@@ -106,25 +106,25 @@ public final class ShadowTweaksScreen {
 
 	public static Screen create(Screen parent) {
 		return YetAnotherConfigLib.createBuilder()
-			.title(Text.translatable("shadowtweaks.title"))
+			.title(Component.translatable("shadowtweaks.title"))
 
 			// ================= Tab 1: General =================
 			.category(ConfigCategory.createBuilder()
-				.name(Text.translatable("shadowtweaks.category.general"))
+				.name(Component.translatable("shadowtweaks.category.general"))
 				// Nur sichtbar, wenn Vanillas Schatten-Schalter aus ist.
 				.optionIf(vanillaShadowsOff(), LabelOption.create(
-					Text.translatable("shadowtweaks.warning.shadows_off")
-						.formatted(Formatting.RED)))
+					Component.translatable("shadowtweaks.warning.shadows_off")
+						.withStyle(ChatFormatting.RED)))
 				.option(toggle("mod_enabled", true,
 					() -> ShadowTweaks.enabled, v -> ShadowTweaks.enabled = v))
 				.build())
 
 			// ================= Tab 2: Shadows =================
 			.category(ConfigCategory.createBuilder()
-				.name(Text.translatable("shadowtweaks.category.shadows"))
+				.name(Component.translatable("shadowtweaks.category.shadows"))
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("shadowtweaks.group.appearance"))
+					.name(Component.translatable("shadowtweaks.group.appearance"))
 					.option(slider("scale", 1.0F, 0.0F, 3.0F, 0.05F,
 						() -> ShadowTweaks.scale, v -> ShadowTweaks.scale = v))
 					.option(slider("opacity", 1.0F, 0.0F, 1.0F, 0.05F,
@@ -134,7 +134,7 @@ public final class ShadowTweaksScreen {
 					.build())
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("shadowtweaks.group.categories"))
+					.name(Component.translatable("shadowtweaks.group.categories"))
 					.option(toggle("show_players", true,
 						() -> ShadowTweaks.showPlayers, v -> ShadowTweaks.showPlayers = v))
 					.option(toggle("show_hostile", true,

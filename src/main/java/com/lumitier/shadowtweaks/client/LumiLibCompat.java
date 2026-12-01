@@ -7,7 +7,7 @@ import com.lumitier.shadowtweaks.ShadowTweaks;
 import com.lumitier.shadowtweaks.config.ShadowTweaksScreen;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Component;
 
 /**
  * Anmeldung bei LumiLib.
@@ -44,9 +44,9 @@ public final class LumiLibCompat {
 
 		LumiLibApi.register(new LumiMod(
 			ShadowTweaks.MOD_ID,
-			Text.literal(name),
+			Component.literal(name),
 			version,
-			Text.literal(summary),
+			Component.literal(summary),
 			// Kein eigenes Sprite - LumiLib nimmt das Icon aus dem Jar.
 			null,
 			// Der bestehende YACL-Bildschirm. Sobald LumiLib Schieberegler
@@ -120,10 +120,10 @@ public final class LumiLibCompat {
 	 */
 	private static boolean vanillaShadowsOff() {
 		try {
-			net.minecraft.client.MinecraftClient mc =
-				net.minecraft.client.MinecraftClient.getInstance();
+			net.minecraft.client.Minecraft mc =
+				net.minecraft.client.Minecraft.getInstance();
 			return mc != null && mc.options != null
-				&& !mc.options.getEntityShadows().getValue();
+				&& !mc.options.entityShadows().get();
 		} catch (Throwable t) {
 			// Lieber kein Hinweis als ein Absturz im Hub.
 			return false;
