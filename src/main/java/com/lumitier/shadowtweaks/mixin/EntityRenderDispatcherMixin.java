@@ -2,20 +2,23 @@ package com.lumitier.shadowtweaks.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.lumitier.shadowtweaks.ShadowTweaks;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.render.entity.EntityRenderer;
+import net.minecraft.client.render.entity.EntityRenderDispatcher;
 import net.minecraft.client.render.entity.state.EntityRenderState;
-import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * Eingriff in Vanillas Schattenberechnung.
  *
- * Verifiziert gegen das gemergte 1.21.11-Jar (Yarn 1.21.11+build.6) per javap.
- * Der Vanilla-Code in EntityRenderer:
+ * 1.21.8: Der Schatten entsteht hier noch beim Zeichnen, im privaten
+ * EntityRenderDispatcher.render(state, x, y, z, matrices, consumers, light,
+ * renderer) - erst ab 1.21.9 wandert das nach EntityRenderer.updateShadow.
+ * Die Rechnung ist dieselbe (getShadowRadius, Abstand / 256.0,
+ * getShadowOpacity), verifiziert per javap gegen 1.21.8 (Yarn build.1).
  *
- *   private void updateShadow(S state, MinecraftClient client, World world) {
+ * Der Vanilla-Code ab 1.21.9 in EntityRenderer, zum Vergleich:
+ *
+ *   private void updateShadow(S state) {
  *       state.shadowPieces.clear();
  *       if (client.options.getEntityShadows().getValue() && !state.invisible) {
  *           float r = Math.min(this.getShadowRadius(state), 32.0F);
@@ -59,8 +62,8 @@ import org.spongepowered.asm.mixin.injection.At;
  * KEINE ALLOKATION: Alle drei Handler lesen nur statische Felder und
  * vergleichen Enum-Konstanten. Im Hot-Path entsteht kein Objekt.
  */
-@Mixin(EntityRenderer.class)
-public abstract class EntityRendererMixin {
+@Mixin(EntityRenderDispatcher.class)
+public abstract class EntityRenderDispatcherMixin {
 
 	/**
 	 * Groesse des Schattens und Ausblenden nach Kategorie.
@@ -70,14 +73,13 @@ public abstract class EntityRendererMixin {
 	 * ist damit guenstiger als Vanilla, nicht teurer.
 	 */
 	@ModifyExpressionValue(
-		method = "updateShadow(Lnet/minecraft/client/render/entity/state/EntityRenderState;Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/world/World;)V",
+		method = "render(Lnet/minecraft/client/render/entity/state/EntityRenderState;DDDLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;ILnet/minecraft/client/render/entity/EntityRenderer;)V",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/render/entity/EntityRenderer;getShadowRadius(Lnet/minecraft/client/render/entity/state/EntityRenderState;)F"
 		)
 	)
-	private float shadowtweaks$radius(float original, EntityRenderState state,
-	                                  MinecraftClient client, World world) {
+	private float shadowtweaks$radius(float original, EntityRenderState state) {
 		if (!ShadowTweaks.active()) {
 			return original;
 		}
@@ -93,14 +95,13 @@ public abstract class EntityRendererMixin {
 
 	/** Deckkraft des Schattens. */
 	@ModifyExpressionValue(
-		method = "updateShadow(Lnet/minecraft/client/render/entity/state/EntityRenderState;Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/world/World;)V",
+		method = "render(Lnet/minecraft/client/render/entity/state/EntityRenderState;DDDLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;ILnet/minecraft/client/render/entity/EntityRenderer;)V",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/render/entity/EntityRenderer;getShadowOpacity(Lnet/minecraft/client/render/entity/state/EntityRenderState;)F"
 		)
 	)
-	private float shadowtweaks$opacity(float original, EntityRenderState state,
-	                                   MinecraftClient client, World world) {
+	private float shadowtweaks$opacity(float original, EntityRenderState state) {
 		if (!ShadowTweaks.active()) {
 			return original;
 		}
@@ -127,11 +128,10 @@ public abstract class EntityRendererMixin {
 	 * mehr entfernte Entities ueberhaupt Schattenstuecke bekommen.
 	 */
 	@ModifyExpressionValue(
-		method = "updateShadow(Lnet/minecraft/client/render/entity/state/EntityRenderState;Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/world/World;)V",
+		method = "render(Lnet/minecraft/client/render/entity/state/EntityRenderState;DDDLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;ILnet/minecraft/client/render/entity/EntityRenderer;)V",
 		at = @At(value = "CONSTANT", args = "doubleValue=256.0")
 	)
-	private double shadowtweaks$distance(double original, EntityRenderState state,
-	                                     MinecraftClient client, World world) {
+	private double shadowtweaks$distance(double original, EntityRenderState state) {
 		if (!ShadowTweaks.active()) {
 			return original;
 		}
