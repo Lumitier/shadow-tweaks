@@ -1,0 +1,45 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "Apache-2.0"
+issueTrackerURL = "https://github.com/Lumitier/shadow-tweaks/issues"
+
+[[mods]]
+modId = "shadowtweaks"
+version = "${version}"
+displayName = "Shadow Tweaks"
+displayURL = "https://modrinth.com/mod/shadow-tweaks"
+iconFile = "assets/shadowtweaks/icon.png"
+authors = "Lumitier"
+description = "Client-side control over entity shadows: size, opacity, render distance and color, per entity category."
+
+[[mixins]]
+config = "shadowtweaks.mixins.json"
+
+[[dependencies.shadowtweaks]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.shadowtweaks]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3,26.4)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.shadowtweaks]]
+modId = "lumilib"
+type = "required"
+versionRange = "[2.3.0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.shadowtweaks]]
+modId = "yet_another_config_lib_v3"
+type = "required"
+versionRange = "[3.8,)"
+ordering = "NONE"
+side = "CLIENT"
+

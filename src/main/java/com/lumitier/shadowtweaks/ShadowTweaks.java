@@ -2,9 +2,8 @@ package com.lumitier.shadowtweaks;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.SpawnGroup;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -104,22 +103,22 @@ public final class ShadowTweaks {
 	 * (Boote, Loren, Ruestungsstaender, Projektile, TNT ...).
 	 */
 	public static Category categoryOf(EntityType<?> type) {
-		if (type == EntityType.PLAYER) {
+		if (type == net.minecraft.world.entity.EntityTypes.PLAYER) {
 			return Category.PLAYER;
 		}
-		if (type == EntityType.ITEM || type == EntityType.EXPERIENCE_ORB) {
+		if (type == net.minecraft.world.entity.EntityTypes.ITEM || type == net.minecraft.world.entity.EntityTypes.EXPERIENCE_ORB) {
 			return Category.ITEM;
 		}
-		SpawnGroup g = type.getSpawnGroup();
-		if (g == SpawnGroup.MONSTER) {
+		MobCategory g = type.getCategory();
+		if (g == MobCategory.MONSTER) {
 			return Category.HOSTILE;
 		}
-		if (g == SpawnGroup.CREATURE
-			|| g == SpawnGroup.AMBIENT
-			|| g == SpawnGroup.AXOLOTLS
-			|| g == SpawnGroup.WATER_CREATURE
-			|| g == SpawnGroup.WATER_AMBIENT
-			|| g == SpawnGroup.UNDERGROUND_WATER_CREATURE) {
+		if (g == MobCategory.CREATURE
+			|| g == MobCategory.AMBIENT
+			|| g == MobCategory.AXOLOTLS
+			|| g == MobCategory.WATER_CREATURE
+			|| g == MobCategory.WATER_AMBIENT
+			|| g == MobCategory.UNDERGROUND_WATER_CREATURE) {
 			return Category.PASSIVE;
 		}
 		return Category.OTHER;
@@ -168,7 +167,7 @@ public final class ShadowTweaks {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	private static Path configPath() {
-		return FabricLoader.getInstance().getConfigDir().resolve(MOD_ID + ".json");
+		return com.lumitier.lumilib.Platform.configDir().resolve(MOD_ID + ".json");
 	}
 
 	/** Reines Daten-Transferobjekt fuer JSON. */
