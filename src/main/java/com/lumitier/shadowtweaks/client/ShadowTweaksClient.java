@@ -16,16 +16,5 @@ public class ShadowTweaksClient {
 		ShadowTweaks.load();
 		ShadowTweaks.LOGGER.info("[Shadow Tweaks] Client-Init ok. (Phase 1: Geruest, Config, Groesse.)");
 
-		// LumiLib ist optional - deshalb erst fragen, dann anfassen.
-		// Der Fang um Throwable ist Absicht: LumiLib hat einen eigenen
-		// Versionsrhythmus. Aendert sich dort etwas, soll DIESE Mod
-		// weiterlaufen und nur nicht im Hub auftauchen.
-		if (com.lumitier.lumilib.Platform.isModLoaded("lumilib")) {
-			try {
-				LumiLibCompat.register();
-			} catch (Throwable t) {
-				ShadowTweaks.LOGGER.warn("[Shadow Tweaks] LumiLib-Anmeldung fehlgeschlagen.", t);
-			}
-		}
 	}
 }
