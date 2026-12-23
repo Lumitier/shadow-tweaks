@@ -17,24 +17,16 @@ positioning in a fight, and drop them for the floor full of items and
 experience orbs. Five categories: players, hostile mobs, passive mobs, items
 and XP orbs, everything else.
 
-**Render distance.** Vanilla fades every shadow out at 16 blocks and that
-limit is written into the code:
-
-```java
-float alpha = (float)((1.0 - state.squaredDistanceToCamera / 256.0)
-                      * (double) this.getShadowOpacity(state));
-```
-
-256 is 16 squared. Past that, alpha is zero and the shadow is gone, however
-clear your view is. Shadow Tweaks replaces the constant, so distant mobs keep
-their shadow out to 64 blocks if you want them to.
+**Never more than vanilla.** Shadows can only get smaller, fainter and shorter
+ranged. A bigger or farther shadow would give away players around corners, so
+size stops at 1.00 and render distance at 16 blocks, exactly where vanilla is.
 
 ## Features
 
-- **Shadow size** — 0.00 to 3.00. At 0.00 shadows disappear, and the whole
+- **Shadow size** — 0.00 to 1.00 (vanilla). At 0.00 shadows disappear, and the whole
   shadow calculation is skipped, so it costs less than vanilla.
 - **Opacity** — fade shadows down without removing them.
-- **Render distance** — 4 to 64 blocks. Vanilla is 16.
+- **Render distance** — 4 to 16 blocks. Vanilla is 16.
 - **Per-category visibility** — five independent switches.
 - **Client-side only** — no server component, no network packets, no gameplay
   changes. Safe on any server.
