@@ -55,13 +55,24 @@ public final class ShadowTweaks {
 	}
 
 	/**
+	 * Obergrenzen: nie mehr als Vanilla.
+	 *
+	 * Frueher ging die Groesse bis 3 und die Sichtweite bis 64. Dann ragt der
+	 * Schatten aber um Ecken und unter duennen Waenden durch und verraet, wer
+	 * dahinter steht, und Spieler fallen aus groesserer Entfernung auf. Beides
+	 * ist ein Vorteil gegenueber Vanilla, deshalb geht es nur noch nach unten.
+	 */
+	public static final float MAX_SCALE = 1.0F;
+	public static final int MAX_DISTANCE = 16;
+
+	/**
 	 * Groessenfaktor fuer alle Entity-Schatten. 1.0 = Vanilla.
 	 *
 	 * 0.0 blendet Schatten aus: Vanilla prueft nach dem Skalieren auf
 	 * {@code radius > 0} und ueberspringt dann die gesamte Schattenlogik
 	 * inklusive der Block-Schleife. Aus ist also billiger als Vanilla.
 	 *
-	 * Nach oben deckelt Vanilla bei 32 Bloecken (Math.min im Renderer).
+	 * Groesser als Vanilla geht nicht (siehe MAX_SCALE).
 	 */
 	public static volatile float scale = 1.0F;
 
@@ -74,7 +85,7 @@ public final class ShadowTweaks {
 	 * Vanilla rechnet {@code alpha = (1 - sqDistToCamera / 256.0) * opacity}.
 	 * Die 256 ist 16 zum Quadrat - ab 16 Bloecken ist alpha <= 0 und der
 	 * Schatten verschwindet komplett. Wir ersetzen die Konstante durch
-	 * {@code distance * distance}.
+	 * {@code distance * distance}, aber nie weiter als Vanilla (MAX_DISTANCE).
 	 */
 	public static volatile int distance = 16;
 
@@ -156,9 +167,9 @@ public final class ShadowTweaks {
 
 	/** Alle Werte in gueltige Bereiche zwingen. */
 	public static void sanitize() {
-		scale    = clamp(scale,   0.0F, 3.0F);
+		scale    = clamp(scale,   0.0F, MAX_SCALE);
 		opacity  = clamp(opacity, 0.0F, 1.0F);
-		distance = clampInt(distance, 4, 64);
+		distance = clampInt(distance, 4, MAX_DISTANCE);
 	}
 
 	// ------------------------------------------------------------------

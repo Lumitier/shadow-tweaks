@@ -3,7 +3,7 @@
   "id": "shadowtweaks",
   "version": "${version}",
   "name": "Shadow Tweaks",
-  "description": "Client-side control over entity shadows: size, opacity, render distance and color, per entity category.",
+  "description": "Client-side control over entity shadows: size, opacity, and render distance, per entity category.",
   "authors": [
     "Lumitier"
   ],
