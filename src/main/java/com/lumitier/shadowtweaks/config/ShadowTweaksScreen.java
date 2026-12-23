@@ -125,11 +125,11 @@ public final class ShadowTweaksScreen {
 
 				.group(OptionGroup.createBuilder()
 					.name(Text.translatable("shadowtweaks.group.appearance"))
-					.option(slider("scale", 1.0F, 0.0F, 3.0F, 0.05F,
+					.option(slider("scale", 1.0F, 0.0F, ShadowTweaks.MAX_SCALE, 0.05F,
 						() -> ShadowTweaks.scale, v -> ShadowTweaks.scale = v))
 					.option(slider("opacity", 1.0F, 0.0F, 1.0F, 0.05F,
 						() -> ShadowTweaks.opacity, v -> ShadowTweaks.opacity = v))
-					.option(intSlider("distance", 16, 4, 64, 1,
+					.option(intSlider("distance", 16, 4, ShadowTweaks.MAX_DISTANCE, 1,
 						() -> ShadowTweaks.distance, v -> ShadowTweaks.distance = v))
 					.build())
 
