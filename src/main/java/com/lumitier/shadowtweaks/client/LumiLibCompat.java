@@ -84,11 +84,11 @@ public final class LumiLibCompat {
 				.toggle("mod_enabled",
 					() -> ShadowTweaks.enabled, v -> ShadowTweaks.enabled = v, true)
 			.section("appearance")
-				.slider("scale", 0.0F, 3.0F, 0.05F,
+				.slider("scale", 0.0F, ShadowTweaks.MAX_SCALE, 0.05F,
 					() -> ShadowTweaks.scale, v -> ShadowTweaks.scale = v, 1.0F)
 				.slider("opacity", 0.0F, 1.0F, 0.05F,
 					() -> ShadowTweaks.opacity, v -> ShadowTweaks.opacity = v, 1.0F)
-				.intSlider("distance", 4, 64, 1,
+				.intSlider("distance", 4, ShadowTweaks.MAX_DISTANCE, 1,
 					() -> ShadowTweaks.distance, v -> ShadowTweaks.distance = v, 16)
 			.section("categories")
 				.toggle("show_players",

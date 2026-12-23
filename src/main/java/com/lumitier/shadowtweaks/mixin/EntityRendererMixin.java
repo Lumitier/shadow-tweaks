@@ -84,7 +84,7 @@ public abstract class EntityRendererMixin {
 		if (!ShadowTweaks.shows(state.entityType)) {
 			return 0.0F;
 		}
-		float s = ShadowTweaks.clamp(ShadowTweaks.scale, 0.0F, 3.0F);
+		float s = ShadowTweaks.clamp(ShadowTweaks.scale, 0.0F, ShadowTweaks.MAX_SCALE);
 		if (s == 1.0F) {
 			return original;
 		}
@@ -135,7 +135,7 @@ public abstract class EntityRendererMixin {
 		if (!ShadowTweaks.active()) {
 			return original;
 		}
-		int d = ShadowTweaks.clampInt(ShadowTweaks.distance, 4, 64);
+		int d = ShadowTweaks.clampInt(ShadowTweaks.distance, 4, ShadowTweaks.MAX_DISTANCE);
 		if (d == 16) {
 			return original;
 		}
